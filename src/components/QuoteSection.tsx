@@ -5,7 +5,7 @@ export default function QuoteSection() {
   const rainbowRef = useRef<HTMLImageElement>(null);
   const leftCloudRef = useRef<HTMLImageElement>(null);
   const rightCloudRef = useRef<HTMLImageElement>(null);
-  const requestRef = useRef<number>();
+  const requestRef = useRef<number | undefined>(undefined);
 
   // Current values for lerping
   const values = useRef({
