@@ -1,4 +1,4 @@
-# LangGraph + Groq agent logic — streaming enabled with tools
+# LangGraph agent logic — streaming enabled with tools (using Cerebras API)
 
 import os
 import json
@@ -8,7 +8,6 @@ from typing import TypedDict, Annotated
 import operator
 
 from dotenv import load_dotenv
-from langchain_groq import ChatGroq
 from langchain_core.messages import SystemMessage
 from langchain_core.tools import tool
 from langgraph.prebuilt import create_react_agent
@@ -111,10 +110,15 @@ def place_order(name: str, phone: str, address: str, products_list: str) -> str:
     )
 
 
-# ── Model ──────────────────────────────────────────────────────────────────────
-llm = ChatGroq(
-    api_key=os.getenv("GROQ_API_KEY"),
-    model="llama-3.3-70b-versatile",
+# ── Model Selection (Cerebras API) ─────────────────────────────────────────────
+api_key = os.getenv("CEREBRAS_API_KEY", "")
+
+from langchain_openai import ChatOpenAI
+
+llm = ChatOpenAI(
+    base_url="https://api.cerebras.ai/v1",
+    api_key=api_key,
+    model="gpt-oss-120b",
     temperature=0.7,
     streaming=True,
 )
