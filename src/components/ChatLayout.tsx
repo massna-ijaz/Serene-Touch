@@ -17,53 +17,27 @@ export default function ChatLayout({ onExit }: ChatLayoutProps) {
   const [editingSessionId, setEditingSessionId] = useState('');
   const [editTitle, setEditTitle] = useState('');
 
-  // Load / create session on mount
+  // Always start a fresh session on page load/refresh (no local storage persistence for privacy)
   useEffect(() => {
-    const storedSessions = localStorage.getItem('serene_sessions');
-    const storedActive = localStorage.getItem('serene_session_id');
-    
-    if (storedSessions) {
-      try {
-        const parsed = JSON.parse(storedSessions);
-        if (parsed.length > 0) {
-          setSessions(parsed);
-          const defaultActive = storedActive && parsed.some((s: Session) => s.id === storedActive) ? storedActive : parsed[0].id;
-          setActiveSessionId(defaultActive);
-          return;
-        }
-      } catch (e) {}
-    }
+    localStorage.removeItem('serene_sessions');
+    localStorage.removeItem('serene_session_id');
 
     const newId = Date.now().toString();
-    const now = new Date();
-    const label = `Chat – ${now.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`;
-    localStorage.setItem('serene_session_id', newId);
-    const initialSession = { id: newId, label };
-    localStorage.setItem('serene_sessions', JSON.stringify([initialSession]));
+    const initialSession = { id: newId, label: 'New Conversation' };
     setActiveSessionId(newId);
     setSessions([initialSession]);
   }, []);
 
   const handleNewChat = () => {
     const newId = Date.now().toString();
-    const now = new Date();
-    const label = `Chat – ${now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}`;
-    localStorage.setItem('serene_session_id', newId);
+    const label = 'New Conversation';
     setActiveSessionId(newId);
-    setSessions(prev => {
-      const newSessions = [{ id: newId, label }, ...prev];
-      localStorage.setItem('serene_sessions', JSON.stringify(newSessions));
-      return newSessions;
-    });
+    setSessions(prev => [{ id: newId, label }, ...prev]);
     setSidebarOpen(false);
   };
 
   const handleUpdateSessionTitle = (sessionId: string, newTitle: string) => {
-    setSessions(prev => {
-      const newSessions = prev.map(s => s.id === sessionId ? { ...s, label: newTitle } : s);
-      localStorage.setItem('serene_sessions', JSON.stringify(newSessions));
-      return newSessions;
-    });
+    setSessions(prev => prev.map(s => s.id === sessionId ? { ...s, label: newTitle } : s));
   };
 
   const handleFirstMessage = (message: string) => {
@@ -78,18 +52,12 @@ export default function ChatLayout({ onExit }: ChatLayoutProps) {
       const newSessions = prev.filter(s => s.id !== id);
       if (newSessions.length === 0) {
         const newId = Date.now().toString();
-        const now = new Date();
-        const label = `Chat – ${now.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`;
-        const initialSession = { id: newId, label };
-        localStorage.setItem('serene_sessions', JSON.stringify([initialSession]));
-        localStorage.setItem('serene_session_id', newId);
+        const initialSession = { id: newId, label: 'New Conversation' };
         setActiveSessionId(newId);
         return [initialSession];
       }
-      localStorage.setItem('serene_sessions', JSON.stringify(newSessions));
       if (activeSessionId === id) {
         setActiveSessionId(newSessions[0].id);
-        localStorage.setItem('serene_session_id', newSessions[0].id);
       }
       return newSessions;
     });
@@ -145,7 +113,7 @@ export default function ChatLayout({ onExit }: ChatLayoutProps) {
               <div
                 role="button"
                 tabIndex={0}
-                onClick={() => { setActiveSessionId(s.id); localStorage.setItem('serene_session_id', s.id); setSidebarOpen(false); }}
+                onClick={() => { setActiveSessionId(s.id); setSidebarOpen(false); }}
                 className={`w-full text-left px-3 py-2.5 rounded-xl text-sm transition-all flex items-center justify-between cursor-pointer ${
                   s.id === activeSessionId
                     ? 'bg-white/10 text-white border border-white/10'
