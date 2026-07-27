@@ -53,6 +53,7 @@ async def stream_response(message: str, session_id: str):
 
     # Stream tokens
     full_answer = ""
+    clean_assistant_response = ""
     try:
         # Use astream_events from langgraph
         async for event in agent_graph.astream_events({"messages": lc_messages}, version="v2"):
@@ -64,6 +65,7 @@ async def stream_response(message: str, session_id: str):
                 if chunk.content and isinstance(chunk.content, str):
                     token = chunk.content
                     full_answer += token
+                    clean_assistant_response += token
                     payload = json.dumps({"token": token, "session_id": session_id})
                     yield f"data: {payload}\n\n"
                     
@@ -76,9 +78,9 @@ async def stream_response(message: str, session_id: str):
                 yield f"data: {payload}\n\n"
                 
     finally:
-        # Persist the complete assistant response after streaming ends
-        if full_answer:
-            add_message(session_id, "assistant", full_answer)
+        # Persist the clean assistant response after streaming ends
+        if clean_assistant_response.strip():
+            add_message(session_id, "assistant", clean_assistant_response.strip())
         # Send a [DONE] sentinel so the client knows the stream ended
         yield f"data: {json.dumps({'token': '[DONE]', 'session_id': session_id})}\n\n"
 
