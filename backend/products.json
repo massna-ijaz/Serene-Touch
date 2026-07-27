@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "name": "Radiance Serum",
+    "description": "A lightweight, oil-based serum infused with Vitamin C and botanical squalane to brighten and even skin tone.",
+    "category": "Facial Care",
+    "benefits": ["Restores glow", "Reduces dark spots", "Hydrates deeply"],
+    "price": "$65"
+  },
+  {
+    "id": 2,
+    "name": "Calm Balm",
+    "description": "A rich, multi-purpose balm with Shea butter and Lavender to soothe irritation and lock in moisture.",
+    "category": "Body Care",
+    "benefits": ["Soothes redness", "Repairs dry skin", "Calms the senses"],
+    "price": "$45"
+  },
+  {
+    "id": 3,
+    "name": "Glow Oil",
+    "description": "A luxurious dry body oil with vitamin E and jojoba seed oil, giving the skin a luminous, healthy finish.",
+    "category": "Body Care",
+    "benefits": ["Instant shine", "Improves skin elasticity", "Non-greasy finish"],
+    "price": "$55"
+  },
+  {
+    "id": 4,
+    "name": "Hydra Mist",
+    "description": "A refreshing facial mist with rose water and hyaluronic acid to plump and revitalize tired skin throughout the day.",
+    "category": "Facial Care",
+    "benefits": ["Immediate hydration", "Soothes fatigue", "Enhances makeup wear"],
+    "price": "$35"
+  },
+  {
+    "id": 5,
+    "name": "Restore Night Cream",
+    "description": "A slow-absorbing night cream with Retinol and Ceramides to regenerate the skin barrier while you sleep.",
+    "category": "Facial Care",
+    "benefits": ["Boosts cell renewal", "Firms skin", "Hydrates overnight"],
+    "price": "$85"
+  }
+]
