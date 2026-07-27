@@ -84,8 +84,8 @@ async def stream_response(message: str, session_id: str):
 
 
 # ── Routes ─────────────────────────────────────────────────────────────────────
-@app.get("/")
-def root():
+@app.get("/api/health")
+def health():
     return {"status": "Serene Touch API is running ✨"}
 
 
