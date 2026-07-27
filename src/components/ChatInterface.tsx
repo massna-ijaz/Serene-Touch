@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import FormattedMessage from './FormattedMessage';
 
 interface Message {
   role: 'user' | 'assistant';
@@ -182,14 +183,18 @@ export default function ChatInterface({ sessionId, onNewChat, onFirstMessage }: 
                 </div>
               )}
 
-              <div className={`max-w-[75%] px-5 py-3.5 rounded-2xl text-sm leading-relaxed whitespace-pre-wrap ${
+              <div className={`max-w-[80%] md:max-w-[75%] px-5 py-3.5 rounded-2xl text-sm leading-relaxed ${
                 msg.role === 'user'
                   ? 'bg-white text-black font-medium rounded-tr-sm'
-                  : 'text-white/90 rounded-tl-sm border border-white/10 bg-white/5'
+                  : 'text-white/90 rounded-tl-sm border border-white/10 bg-white/5 backdrop-blur-sm'
               }`}>
-                {msg.content.replace(/\n\*\[System: using tool (.*)\.\.\.\]\*\n/g, '')}
+                {msg.role === 'assistant' ? (
+                  <FormattedMessage content={msg.content} />
+                ) : (
+                  msg.content
+                )}
                 {isLoading && i === messages.length - 1 && msg.role === 'assistant' && (
-                  <span className="inline-block w-0.5 h-4 bg-white/60 ml-0.5 animate-pulse align-middle" />
+                  <span className="inline-block w-0.5 h-4 bg-amber-200/80 ml-1 animate-pulse align-middle" />
                 )}
               </div>
 

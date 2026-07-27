@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import FormattedMessage from './FormattedMessage';
 
 interface Message {
   role: 'user' | 'assistant';
@@ -224,17 +225,21 @@ export default function ChatBot({ isOpen, onClose }: ChatBotProps) {
                 </div>
               )}
               <div
-                className={`max-w-[75%] px-4 py-3 rounded-2xl text-sm leading-relaxed ${
+                className={`max-w-[80%] px-4 py-3 rounded-2xl text-sm leading-relaxed ${
                   msg.role === 'user'
                     ? 'bg-white text-black rounded-tr-sm font-medium'
                     : 'text-white/90 rounded-tl-sm border border-white/10'
                 }`}
                 style={msg.role === 'assistant' ? { background: 'rgba(255,255,255,0.06)' } : {}}
               >
-                {msg.content}
+                {msg.role === 'assistant' ? (
+                  <FormattedMessage content={msg.content} />
+                ) : (
+                  msg.content
+                )}
                 {/* Blinking cursor while streaming the last assistant msg */}
                 {isLoading && i === messages.length - 1 && msg.role === 'assistant' && (
-                  <span className="inline-block w-0.5 h-3.5 bg-white/60 ml-0.5 animate-pulse align-middle" />
+                  <span className="inline-block w-0.5 h-3.5 bg-amber-200/80 ml-1 animate-pulse align-middle" />
                 )}
               </div>
             </div>
