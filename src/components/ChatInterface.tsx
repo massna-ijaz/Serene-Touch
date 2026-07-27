@@ -10,6 +10,12 @@ const INITIAL_MESSAGE: Message = {
   content: 'Welcome to Serene Touch. How may I assist you with your wellness journey today? 🌿',
 };
 
+const API_BASE = import.meta.env.VITE_API_BASE_URL !== undefined 
+  ? import.meta.env.VITE_API_BASE_URL 
+  : (typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+      ? 'http://localhost:8000' 
+      : '');
+
 interface ChatInterfaceProps {
   sessionId: string;
   onNewChat: () => void;
@@ -44,7 +50,7 @@ export default function ChatInterface({ sessionId, onNewChat, onFirstMessage }: 
   const handleClear = async () => {
     setMessages([INITIAL_MESSAGE]);
     try {
-      await fetch('http://localhost:8000/clear', {
+      await fetch(`${API_BASE}/clear`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ session_id: sessionId }),
@@ -68,7 +74,7 @@ export default function ChatInterface({ sessionId, onNewChat, onFirstMessage }: 
     abortControllerRef.current = controller;
 
     try {
-      const response = await fetch('http://localhost:8000/chat', {
+      const response = await fetch(`${API_BASE}/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message: userMessage, session_id: sessionId }),
