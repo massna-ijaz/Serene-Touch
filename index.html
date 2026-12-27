@@ -2,16 +2,103 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
     
-    <title>Serene Touch</title>
+    <title>Serene Touch | Beauty Store Demo with an AI Assistant</title>
+    <meta name="description" content="A demo beauty and wellness store with an AI assistant. Ask about five skincare products, place a sample order or book a sample consultation in chat." />
+    <meta name="author" content="Massna Ijaz" />
+    <link rel="canonical" href="https://serene-touch-rouge.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Serene Touch" />
+    <meta property="og:title" content="Serene Touch | Beauty Store Demo with an AI Assistant" />
+    <meta property="og:description" content="A demo beauty and wellness store with an AI assistant. Ask about five skincare products, place a sample order or book a sample consultation in chat." />
+    <meta property="og:url" content="https://serene-touch-rouge.vercel.app/" />
+    <meta property="og:image" content="https://serene-touch-rouge.vercel.app/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Serene Touch home page with the words Gentle touch, Radiant presence above a glowing planet" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "@id": "https://serene-touch-rouge.vercel.app/#app",
+          "name": "Serene Touch",
+          "url": "https://serene-touch-rouge.vercel.app/",
+          "description": "A demo beauty and wellness store with an AI assistant. Ask about five skincare products, place a sample order or book a sample consultation in chat.",
+          "applicationCategory": "ShoppingApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript",
+          "inLanguage": "en",
+          "isAccessibleForFree": true,
+          "author": {
+            "@id": "https://massna-ijaz-portfolio.vercel.app/#massna-ijaz"
+          },
+          "image": "https://serene-touch-rouge.vercel.app/og.jpg",
+          "featureList": [
+            "Answers questions about skincare and wellness",
+            "Checks sample stock",
+            "Places sample orders in chat",
+            "Books sample consultations in chat"
+          ]
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "@id": "https://serene-touch-rouge.vercel.app/#code",
+          "name": "Serene Touch source code",
+          "codeRepository": "https://github.com/massna-ijaz/Serene-Touch",
+          "programmingLanguage": [
+            "TypeScript",
+            "Python"
+          ],
+          "author": {
+            "@id": "https://massna-ijaz-portfolio.vercel.app/#massna-ijaz"
+          },
+          "targetProduct": {
+            "@id": "https://serene-touch-rouge.vercel.app/#app"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://massna-ijaz-portfolio.vercel.app/#massna-ijaz",
+          "name": "Massna Ijaz",
+          "url": "https://massna-ijaz-portfolio.vercel.app/",
+          "jobTitle": "Machine Learning Engineer and Computer Vision Researcher",
+          "affiliation": {
+            "@type": "CollegeOrUniversity",
+            "name": "University of Gujrat"
+          },
+          "sameAs": [
+            "https://github.com/massna-ijaz",
+            "https://www.linkedin.com/in/massna-ijaz-ba7278398/",
+            "https://orcid.org/0009-0000-2109-1894"
+          ]
+        }
+      ]
+    }
+    </script>
   </head>
   <body>
+    <noscript>
+      <h1>Serene Touch</h1>
+      <p>Serene Touch is a demo beauty and wellness store with an AI assistant. In the chat you can ask about the products, check stock, place a sample order or book a sample consultation. No real orders are taken.</p>
+      <h2>Products</h2>
+      <ul>
+        <li>Radiance Serum ($65): A lightweight, oil-based serum infused with Vitamin C and botanical squalane to brighten and even skin tone.</li>
+        <li>Calm Balm ($45): A rich, multi-purpose balm with Shea butter and Lavender to soothe irritation and lock in moisture.</li>
+        <li>Glow Oil ($55): A luxurious dry body oil with vitamin E and jojoba seed oil, giving the skin a luminous, healthy finish.</li>
+        <li>Hydra Mist ($35): A refreshing facial mist with rose water and hyaluronic acid to plump and revitalize tired skin throughout the day.</li>
+        <li>Restore Night Cream ($85): A slow-absorbing night cream with Retinol and Ceramides to regenerate the skin barrier while you sleep.</li>
+      </ul>
+      <p>The chat needs JavaScript. The code is on <a href="https://github.com/massna-ijaz/Serene-Touch">GitHub</a>. Built by <a href="https://massna-ijaz-portfolio.vercel.app/">Massna Ijaz</a>.</p>
+    </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
