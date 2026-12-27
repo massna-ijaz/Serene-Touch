@@ -1,0 +1,25 @@
+# Serene Touch
+
+> Serene Touch is a demo beauty and wellness store with an AI assistant. In one chat you can ask about five sample products, check stock, place a sample order or book a sample consultation. No real orders or bookings are taken.
+
+Built by Massna Ijaz, a machine learning engineer and computer vision researcher at the University of Gujrat, Pakistan.
+
+- Assistant: a LangGraph agent with 3 tools (check_stock, place_order, book_consultation)
+- Model: gpt-oss-120b on Cerebras
+- Frontend: React 19, TypeScript, Vite and Tailwind CSS
+- Backend: FastAPI, with answers streamed as server-sent events
+
+## Sample products
+
+- Radiance Serum, $65, Facial Care: A lightweight, oil-based serum infused with Vitamin C and botanical squalane to brighten and even skin tone.
+- Calm Balm, $45, Body Care: A rich, multi-purpose balm with Shea butter and Lavender to soothe irritation and lock in moisture.
+- Glow Oil, $55, Body Care: A luxurious dry body oil with vitamin E and jojoba seed oil, giving the skin a luminous, healthy finish.
+- Hydra Mist, $35, Facial Care: A refreshing facial mist with rose water and hyaluronic acid to plump and revitalize tired skin throughout the day.
+- Restore Night Cream, $85, Facial Care: A slow-absorbing night cream with Retinol and Ceramides to regenerate the skin barrier while you sleep.
+
+## Links
+
+- [Live demo](https://serene-touch-rouge.vercel.app/)
+- [Source code and setup guide](https://github.com/massna-ijaz/Serene-Touch)
+- [Architecture](https://github.com/massna-ijaz/Serene-Touch/blob/main/ARCHITECTURE.md): the LangGraph flow, the tools and the streaming format
+- [Author's portfolio](https://massna-ijaz-portfolio.vercel.app/)

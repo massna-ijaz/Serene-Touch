@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /chat
+Disallow: /clear
+
+Sitemap: https://serene-touch-rouge.vercel.app/sitemap.xml
