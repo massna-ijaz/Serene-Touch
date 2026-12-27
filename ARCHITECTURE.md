@@ -12,7 +12,7 @@ Serene Touch uses a decoupled full-stack architecture combining a React SPA fron
 graph TD
     Client[React SPA Frontend] -->|SSE Stream /chat| FastAPI[FastAPI Backend / Vercel Serverless]
     FastAPI -->|Invoke State Graph| LangGraph[LangGraph ReAct Agent]
-    LangGraph -->|LLM Inference| Groq[Groq API - Llama 3.3 70B]
+    LangGraph -->|LLM Inference| Cerebras[Cerebras API - gpt-oss-120b]
     LangGraph -->|Tool Calling| Tools[Agent Tools]
     Tools -->|Stock Lookup| Catalog[products.json]
     Tools -->|Order Receipt| OrderEngine[Order Receipt Engine]
