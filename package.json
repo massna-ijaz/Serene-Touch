@@ -2,6 +2,22 @@
   "name": "serene-touch",
   "private": true,
   "version": "0.0.0",
+  "description": "Demo beauty and wellness store with a LangGraph AI assistant that checks stock, takes sample orders and books consultations",
+  "keywords": [
+    "ai-agent",
+    "langgraph",
+    "langchain",
+    "fastapi",
+    "react",
+    "tailwindcss",
+    "chatbot",
+    "ecommerce-demo"
+  ],
+  "author": "Massna Ijaz (https://massna-ijaz-portfolio.vercel.app)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/massna-ijaz/Serene-Touch.git"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",
